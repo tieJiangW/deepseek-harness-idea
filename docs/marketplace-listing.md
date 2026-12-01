@@ -1,9 +1,11 @@
 # JetBrains Marketplace 上架填写（当前版本 v0.2.6）
 
-> 上传 `build/distributions/deepseek-harness-idea-0.2.6.zip` 时按此填写。
+> 上传 `release-assets/deepseek-harness-idea-0.2.6.zip`（= GitHub Release 的 CI 构建件）时按此填写。
 > Name / Description / Change-notes 会自动从 jar 内 `plugin.xml` 带入；此处为**额外字段**的建议值。
-> 历史：v0.2.3 → update 1171727；v0.2.4 → update 1174317；v0.2.5 → update 1197216（2026-10-18 上传，HTTP 201，`approve=false` 待审）。
-> **v0.2.6：先只发布 GitHub Release，Marketplace 暂不上传**（等你决定后再按本文提交）。
+> 历史：v0.2.3 → update 1171727；v0.2.4 → update 1174317；v0.2.5 → update 1197216（2026-10-18 上传，HTTP 201，`approve=false` 待审）；
+> **v0.2.6 → update 1230815**（2026-12-01 上传，HTTP 201，`approve=false` 待审，`/plugin/33820-deepseek-harness/versions/stable/1230815`）。
+> v0.2.6 上传件取的是 **GitHub Release `v0.2.6` 的 CI 构建件**（2,054,105 B，sha256 `CC341E0F…6FEA29`），
+> 以保证「市场版本 == GitHub Release 版本」。
 
 ## 基本信息
 

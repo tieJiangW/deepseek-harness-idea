@@ -270,7 +270,9 @@ node scripts/secret-audit.mjs
 ## 7. 已知注意事项
 
 - **v0.2.6 实操记录（2026-10-18）**：`main` → `8a52dee`（常规 `git push` 成功）、tag `v0.2.6` → `8a52dee`；
-  GitHub Release id **416496528**（11 资产，URL `…/releases/tag/v0.2.6`）；**Marketplace 本次未上传**（用户决定）。
+  GitHub Release id **416496528**（11 资产，URL `…/releases/tag/v0.2.6`）；Marketplace 首发时按用户要求跳过，
+  **2026-12-01 补传成功：update 1230815**（`version=0.2.6`、`approve=false` 待审；上传件取 GitHub Release 的
+  CI 构建件而非本地包，以保证「市场 == Release」，见 `docs/marketplace-listing.md`）。
   CI（`build-release.yml`）重建并覆盖了 win-x64 / macos-arm64 / linux-x64 的 zip+sha256 与插件 zip；
   `macos-x64` / `linux-arm64` 为本地交叉构建。一致性用 GitHub asset `digest` 与 `.sha256` 侧车比对，5/5 一致。
 - **v0.2.5 一键脚本**：`node scripts/release-v0.2.5.mjs`（凭据只从 `GITHUB_PAT` / `MARKETPLACE_TOKEN` 读；
@@ -343,7 +345,8 @@ node scripts/secret-audit.mjs
 | CI 覆盖 | CI 重建并覆盖 **win-x64 / macos-arm64 / linux-x64 的 zip 与 `.sha256`（成对）**，以及**瘦身插件 zip**；`macos-x64` / `linux-arm64` 保持本地交叉构建件 |
 | 一致性校验 | 用 GitHub asset `digest`（GitHub 自己算的 SHA-256）与上传的 `.sha256` 侧车逐平台比对 → **5/5 全部一致**（比"下载 1.3GB 再算哈希"可靠且便宜） |
 | Release 正文 | 我们的中英双语正文**被保留**，CI 只追加了 `**Full Changelog**: …/compare/v0.2.5...v0.2.6`（无需再 PATCH 回去） |
-| Marketplace | **本版有意不上传**（用户决定）；脚本在 `MARKETPLACE_TOKEN` 未设置时自动跳过该段 |
+| Marketplace | 首发时按用户要求跳过；**2026-12-01 补传成功 — update 1230815**（HTTP 201、`version=0.2.6`、`approve=false` 待审、`since=241.0 / until=262.*`、上传件 = Release 的 CI 构建件 `sha256 CC341E0F…`）。`MARKETPLACE_TOKEN` 未设置时脚本仍自动跳过该段 |
+| 补传做法 | 单独用 `tooling/mp-upload.mjs`（只调 `plugins.jetbrains.com/api/updates/upload`，带 `xmlId` + 文件；token 只从 `$env:MARKETPLACE_TOKEN` 读、不回显），避免重跑发布脚本时又动 GitHub 资产 |
 | 凭据 | 只从 `$env:GITHUB_PAT` 读；脚本对 `git` 输出做了脱敏（`gh?_***` / `x-access-token:***@`），避免报错时把 token 打进控制台或日志 |
 
 **新增脚本**：`scripts/release-v0.2.6.mjs`（= `release-v0.2.5.mjs` + 版本号 + §8 API 推送回退 + 输出脱敏）。
